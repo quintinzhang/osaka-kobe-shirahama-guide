@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大阪 + 神户 + 白滨 5日跨年庆生攻略</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --ink: #1e2430;
+      --muted: #5a6475;
+      --line: #e7e2d9;
+      --navy: #1c3d5a;
+      --accent: #d96b43;
+      --accent-soft: #fdf1ec;
+      --teal: #1d7874;
+      --teal-soft: #eaf5f4;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(28, 61, 90, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #16324f 0%, #245073 60%, #2e6b8a 100%);
+      color: #fff;
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .hero-meta {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      text-align: left;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .hero-meta strong { color: #ffd9a8; }
+
+    /* Sticky Nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+    }
+    .sticky-nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      margin: 0 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: all 0.15s ease;
+    }
+    .sticky-nav a:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    section {
+      margin-bottom: 28px;
+      scroll-margin-top: 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .day-pill {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+    .day-pill.birthday {
+      background: var(--accent);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(18px, 3.6vw, 22px);
+      color: var(--navy);
+    }
+
+    /* Map & Visual Figures */
+    .map-box {
+      position: relative;
+      margin: 14px 0 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f0ede7;
+      cursor: zoom-in;
+    }
+    .map-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(22, 50, 79, 0.78);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Rules List */
+    .rules {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+    .rule-item {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 14.5px;
+    }
+    .rule-item strong { color: var(--navy); }
+
+    /* Timeline Items */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slot {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #fcfbf9;
+      border: 1px solid #eee9df;
+    }
+    .slot.highlight {
+      background: var(--accent-soft);
+      border-color: #f4cfc0;
+    }
+    .time {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      padding-top: 2px;
+    }
+    .slot.highlight .time { color: var(--accent); }
+    .content h3 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .content p {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .transit {
+      font-size: 13.5px;
+      color: #2b4c6b;
+      background: #eef4f9;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin: 6px 0 8px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid #cfdbe6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .tip-bar {
+      background: #fff8e6;
+      border: 1px solid #f2dfa8;
+      color: #6b5012;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    /* Lightbox Dialog */
+    dialog#lightbox {
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: 96vw;
+      max-height: 92vh;
+      overflow: visible;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(12, 20, 30, 0.85);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-wrap img {
+      max-width: 94vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      margin-top: 10px;
+      background: #fff;
+      color: var(--ink);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .slot {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .card { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">2026.12.28 — 2027.01.01 · 5天4晚</div>
+  <h1>大阪 + 神户 + 白滨 跨年庆生攻略</h1>
+  <div class="hero-meta">
+    <div><strong>去程航班：</strong>12.28 GJ8077<br/>13:25 杭州T4 → 16:45 关西T1</div>
+    <div><strong>返程航班：</strong>1.1 GJ8078<br/>18:00 关西T1 → 20:05 杭州T4</div>
+    <div><strong>大阪酒店 (12.28–30)：</strong><br/>阪急大阪龙仕柏酒店（友都八喜/LINKS 9F前台）</div>
+    <div><strong>白滨酒店 (12.30–1.1)：</strong><br/>白浜无南纪客居酒店（预订名：CHEN LIN）</div>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <a href="#overview">🗺️ 全景 &amp; 铁律</a>
+  <a href="#d1">D1 梅田</a>
+  <a href="#d2">D2 神户</a>
+  <a href="#d3">D3 堀江→白滨</a>
+  <a href="#d4">D4 白滨🎂</a>
+  <a href="#d5">D5 奥莱返程</a>
+  <a href="#todo">✅ 待办</a>
+</nav>
+
+<main class="container">
+
+  <!-- Overview -->
+  <section id="overview" class="card">
+    <div class="section-header">
+      <span class="day-pill">总纲</span>
+      <h2>全程全景手绘地图 &amp; 3条铁律</h2>
+    </div>
+    <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">💡 文中 <code>¥</code> 均为日元，括号为人民币参考价（100日元 ≈ 4.7元）。<strong>点击任意地图可全屏放大查看！</strong></p>
+
+    <div class="map-box" data-zoom>
+      <img src="images/map-overview.jpg" alt="大阪+神户+白滨 5日跨年全景手绘地图" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="rules">
+      <div class="rule-item"><strong>1. JR 关西广域 5 日周游券（¥12,000/人，约560元）：</strong>已买好！12.28 落地关西机场 2 楼蓝色 <code>JR</code> 绿色自助机领券 + 全部座位票；<strong>凡有 JR 标志的线路一律刷此券</strong>。</div>
+      <div class="rule-item"><strong>2. 安卓实体交通卡：</strong>带已有实体西瓜卡，或落地机场 2 楼 JR 售票机用<strong>日元现金</strong>买关西版<strong>实体 ICOCA 卡</strong>（¥2,000/约95元，含¥500押金），大阪地铁刷此卡；白滨用明光巴士券。</div>
+      <div class="rule-item"><strong>3. Google Maps 看图口诀：</strong>盯紧 <code>Platform X</code>（站台号）、终点站名与 <code>Board Car X</code>；梅田地下迷路直接上地面看中文路标。</div>
+    </div>
+
+    <div class="map-box" data-zoom style="margin-top:18px;">
+      <img src="images/collage-osaka-kobe.jpg" alt="大阪与神户重点店铺美食视觉图鉴" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+  </section>
+
+  <!-- Day 1 -->
+  <section id="d1" class="card">
+    <div class="section-header">
+      <span class="day-pill">Day 1 · 12.28 周一</span>
+      <h2>关西机场 → 梅田买手店 + 晚餐 + 蓝天大厦夜景</h2>
+    </div>
+
+    <div class="map-box" data-zoom>
+      <img src="images/map-umeda.jpg" alt="大阪梅田防迷路手绘地图" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="time">16:45–19:30</div>
+        <div class="content">
+          <h3>关西机场 T1 → 阪急大阪龙仕柏酒店 9F 入住</h3>
+          <p>出关上 2 楼蓝色 <code>JR</code> 绿色自助机领周游券 + 现场划最近一班 Haruka，顺手用日元现金买实体 ICOCA 卡。</p>
+          <div class="transit">🚆 JR 特急 Haruka（47分钟）→ JR 大阪站 21–24 号地下站台 → 跟着 <code>Yodobashi / LINKS</code> 走 5–7 分钟上 9 楼。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Kansai+International+Airport+Station&destination=Hotel+Hankyu+Respire+Osaka&travelmode=transit">📍 机场 → 酒店导航</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">19:30–20:45</div>
+        <div class="content">
+          <h3>Grand Front Osaka 南馆逛设计感买手店（至 21:00）</h3>
+          <p><strong>Bshop</strong>（3F 极简买手）· <strong>PORTER OSAKA</strong>（3F 吉田包旗舰）· <strong>THE NORTH FACE+ 紫标</strong>（5F），带护照满 ¥5,000 退税。</p>
+          <div class="transit">🚶 酒店过天桥步行 3 分钟，买完直接放回房间。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grand+Front+Osaka+South+Building">📍 Grand Front 南馆</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=PORTER+OSAKA+Grand+Front">📍 PORTER OSAKA</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">20:45–21:45</div>
+        <div class="content">
+          <h3>落地第一顿地道晚餐（3 选 1，均营业至 23:00 左右）</h3>
+          <p>• <strong>桃太郎大阪烧（LUCUA 10F）</strong>：人均 ¥2,000（约95元）<br/>• <strong>麺’s room 神虎拉面</strong>：人均 ¥1,200（约56元）<br/>• <strong>Max the Horumon / Yakiniku Jack 烧肉</strong>：人均 ¥4,500–6,000（约210–280元）</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Momotaro+LUCUA+Osaka">📍 桃太郎大阪烧</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kamitora+Ramen+Umeda">📍 神虎拉面</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Yakiniku+Jack+Umeda">📍 Yakiniku Jack</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">21:45–22:30</div>
+        <div class="content">
+          <h3>梅田蓝天大厦 · 空中庭园展望台</h3>
+          <p>360° 露天双塔高空看大阪百万夜景（最晚 <strong>22:00</strong> 入场，22:30 闭馆）。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Hotel+Hankyu+Respire+Osaka&destination=Umeda+Sky+Building+Kuchu+Teien+Observatory&travelmode=walking">📍 酒店 → 蓝天大厦 (步行10分)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day 2 -->
+  <section id="d2" class="card">
+    <div class="section-header">
+      <span class="day-pill">Day 2 · 12.29 周二</span>
+      <h2>神户舞子大桥 + 吉祥吉神户牛 + 户外大店 + 港塔日落</h2>
+    </div>
+
+    <div class="map-box" data-zoom>
+      <img src="images/map-kobe.jpg" alt="D2神户山海与户外旗舰店手绘路线图" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="time">08:00–09:10</div>
+        <div class="content">
+          <h3>早餐：The City Bakery（Grand Front B1，07:30 开门）</h3>
+          <p>必点现烤<strong>碱水可颂（Pretzel Croissant）</strong> + CB 热早餐拼盘 + 拿铁。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=The+City+Bakery+Grand+Front+Osaka">📍 The City Bakery (步行3分)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">09:30–11:45</div>
+        <div class="content">
+          <h3>舞子公园 &amp; 明石海峡大桥</h3>
+          <p>走大桥下方 47 米高空透明玻璃栈道「舞子海上散步道」 + 移情阁（孙文纪念馆）。</p>
+          <div class="transit">🚆 JR 大阪站坐 <strong>JR 神户线「快速（Rapid，往姬路/西明石）」46–48 分钟直达 JR 舞子站</strong>（⚠️ 别坐新快速，不停舞子！），出站走 3 分钟。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Osaka+Station&destination=Maiko+Park+Kobe&travelmode=transit">📍 JR大阪站 → 舞子公园</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">12:15–13:30</div>
+        <div class="content">
+          <h3>午餐：吉祥吉神户牛（元町/三宫店）</h3>
+          <p>官方认证神户牛高性价比名店，人均 ¥4,000–7,500（约190–350元），建议提前预约。</p>
+          <div class="transit">🚆 JR 舞子站 → <strong>JR 元町站</strong>（约 20 分钟，周游券免费），步行 5 分钟。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Maiko+Station+Kobe&destination=Kobe+Beef+Kisshokichi+Motomachi&travelmode=transit">📍 舞子站 → 吉祥吉元町</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">13:30–16:15</div>
+        <div class="content">
+          <h3>旧居留地 + 荣町通：户外日潮旗舰店 &amp; 精品咖啡</h3>
+          <p><strong>零重复扫货：</strong><code>Patagonia 神户独栋店</code> · <code>mont-bell 三宫大店</code>（隔壁）· <code>BEAMS 神户店</code>（Crefi B1–1F）· 荣町买手店。<br/><strong>咖啡（2 选 1）：</strong><code>TAOCA COFFEE</code>（手冲+巴斯克）或 <code>LIMA COFFEE</code>（百年洋楼虹吸壶+可露丽）。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Patagonia+Kobe">📍 Patagonia</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=mont-bell+Kobe+Sannomiya">📍 mont-bell</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=BEAMS+Kobe+Crefi">📍 BEAMS</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=TAOCA+COFFEE+Motomachi">📍 TAOCA</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=LIMA+COFFEE+Kobe+Motomachi">📍 LIMA</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">16:25–18:15</div>
+        <div class="content">
+          <h3>神户港塔（16:55 日落）+ 2F BEAMS JAPAN 神户店</h3>
+          <p>旧居留地往南走 10 分钟看海港日落亮灯 + 逛神户限定联名。</p>
+          <div class="transit">🚆 逛完走 12 分钟回 JR 元町/三宫站，坐 <strong>JR 新快速 21 分钟直达 JR 大阪站</strong>回梅田吃晚饭。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kobe+Port+Tower">📍 神户港塔</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day 3 -->
+  <section id="d3" class="card">
+    <div class="section-header">
+      <span class="day-pill">Day 3 · 12.30 周三</span>
+      <h2>北滨早咖 + 中之岛 + 堀江橙街 + 药妆装箱 → 16:18 去白滨</h2>
+    </div>
+
+    <div class="map-box" data-zoom>
+      <img src="images/map-d3.jpg" alt="D3大阪Citywalk与药妆装箱手绘地图" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="time">08:15–10:15</div>
+        <div class="content">
+          <h3>北滨河畔早咖 + 中之岛公园 Citywalk</h3>
+          <p>退房行李免费存酒店 9 楼前台 → <strong>Brooklyn Roasting 北滨店</strong>（08:00开）临河露台早餐 → 过桥逛<strong>中之岛公园 &amp; 红砖中央公会堂</strong>。</p>
+          <div class="transit">🚇 地铁御堂筋线（梅田 M16 → 淀屋桥 M17，1 站 3 分钟，刷实体卡 ¥190/约9元），走 5 分钟。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Brooklyn+Roasting+Company+Kitahama">📍 Brooklyn Roasting</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Nakanoshima+Park+Osaka">📍 中之岛公园</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">10:30–13:45</div>
+        <div class="content">
+          <h3>堀江橙街（Orange Street）潮牌逛吃 + 午餐</h3>
+          <p>逛 800 米日潮买手街 + <strong>Kindal 堀江中古店</strong>；顺路咖啡 <code>BIOTOP</code> / <code>Tasogare</code> / <code>Granknot</code>；午餐选 <strong>Pizzeria 8</strong>（窑烤披萨）或 <strong>MAZE CAFE</strong>（早午餐拉花）。</p>
+          <div class="transit">🚇 地铁御堂筋线（淀屋桥 → 心斋桥 M19，2 站，¥190/约9元），往西走 6 分钟。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Orange+Street+Horie+Osaka">📍 堀江橙街</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kindal+Horie+Osaka">📍 Kindal 中古</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+8+Minamihorie">📍 Pizzeria 8</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">14:15–15:40</div>
+        <div class="content">
+          <h3>回梅田一次性买齐免税药妆 + 9 楼取行李装箱</h3>
+          <p>酒店楼下 LINKS/友都八喜 或周边松本清/大国药妆一次扫齐直接塞箱子。</p>
+          <div class="transit">🚇 地铁御堂筋线（心斋桥 M19 → 梅田 M16，7 分钟，¥240/约11元）。</div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">16:18–19:20</div>
+        <div class="content">
+          <h3>JR 大阪站 → JR 白滨站 → 白浜无南纪客居酒店</h3>
+          <p>15:50 进 JR 大阪站 21–24 号地下站台 → <strong>16:18 黑潮 19 号（D 座，已订好！）</strong> → 18:47 到白滨。</p>
+          <div class="transit">🚌 出站 1/2 号站台坐明光巴士 15 分钟到「白良浜」站（或打车 10 分钟约 ¥2,000/95元）。</div>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Osaka+Station&destination=Shirahama+Station&travelmode=transit">📍 大阪站 → 白滨站</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Shirahama+Station&destination=Guest+Living+Mu+Nanki+Shirahama&travelmode=transit">📍 白滨站 → 酒店</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">19:30–21:00</div>
+        <div class="content">
+          <h3>白滨晚餐（2 选 1）</h3>
+          <p><strong>拉面幕末</strong>（和歌山梅子豚骨拉面）或 <strong>Kirinya</strong>（本地铁板烧居酒屋）。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ramen+Bakumatsu+Shirahama">📍 拉面幕末</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Okonomiyaki+Kirinya+Shirahama">📍 Kirinya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day 4 -->
+  <section id="d4" class="card">
+    <div class="section-header">
+      <span class="day-pill birthday">Day 4 · 12.31 跨年夜 🎂</span>
+      <h2>白滨海景早咖 + 柯南环线 + 太太生日烤肉晚宴</h2>
+    </div>
+
+    <div class="map-box" data-zoom>
+      <img src="images/collage-shirahama-rinku.jpg" alt="白滨与临空奥莱视觉图鉴" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="map-box" data-zoom>
+      <img src="images/map-shirahama.jpg" alt="12.31白滨柯南一日游明光巴士手绘路线图" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="tip-bar">🚌 <strong>巴士贴士：</strong>激活 <strong>明光巴士 1 日券 ¥1,100（约52元）/ 2 日券 ¥1,600（约75元）</strong>（后门上、前门下出示手机券）；12.31 走假日时刻表，注意末班车。</div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="time">08:15–09:30</div>
+        <div class="content">
+          <h3>早餐：福菱 Kagerou Café（08:00 开门）</h3>
+          <p>太平洋海景露台吃本店限定<strong>「生かげろう（现挤奶油阳炎蛋糕）」</strong> + 三明治 + 手冲咖啡。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kagerou+Cafe+Shirahama">📍 福菱 Kagerou Café (巴士5分)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">10:00–16:45</div>
+        <div class="content">
+          <h3>柯南顺路环线（明光巴士串联）</h3>
+          <p>① 冒险大世界（可选）→ ② <strong>Toretore 海鲜市场（午餐）</strong> → ③ 三段壁洞窟 → ④ 千叠敷 → ⑤ 白良滨沙滩 → <strong>16:30 ⑥ 圆月岛看 2026 最后一场日落</strong>。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Tore+Tore+Market+Nanki+Shirahama">📍 Toretore 市场</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sandanbeki+Cave">📍 三段壁洞窟</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Senjojiki+Shirahama">📍 千叠敷</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Engetsu+Island">📍 圆月岛日落</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot highlight">
+        <div class="time">18:30–20:30</div>
+        <div class="content">
+          <h3>🎂 跨年 + 生日烤肉晚宴：FISHERMEN AND BUTCHER（渔夫与肉铺）</h3>
+          <p>主打<strong>熊野牛 &amp; 纪州和华牛炭火烤肉</strong> + 当地鲜刺身 + 意大利红酒，人均 ¥4,500–¥6,500（约210–305元）。<strong>已发邮件请白滨酒店前台（预订名 CHEN LIN）电话代订</strong>（备选：焼肉 萬）。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=FISHERMEN+AND+BUTCHER+Shirahama">📍 FISHERMEN AND BUTCHER</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Yakiniku+MAN+Shirahama">📍 备选：焼肉 萬</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day 5 -->
+  <section id="d5" class="card">
+    <div class="section-header">
+      <span class="day-pill birthday">Day 5 · 1.1 元旦 &amp; 生日</span>
+      <h2>白滨 → 临空奥特莱斯扫货 → 18:00 关西 T1 回家</h2>
+    </div>
+
+    <div class="map-box" data-zoom>
+      <img src="images/map-return.jpg" alt="1.1元旦返程倒计时手绘地图" />
+      <span class="zoom-hint">🔍 点击放大</span>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="time">08:30–11:20</div>
+        <div class="content">
+          <h3>酒店 → JR 白滨站 → 日根野换乘 → 临空城站</h3>
+          <p>前台叫车到白滨站（10分钟约¥2,000/95元）→ <strong>09:20 黑潮 14 号（D 座，已订好！）</strong> → 11:08 <strong>日根野站内不需出闸机</strong>换乘 JR 关空快速（1站/5分钟）。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Shirahama+Station&destination=Rinku+Premium+Outlets&travelmode=transit">📍 白滨站 → 临空奥莱</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">11:20–15:00</div>
+        <div class="content">
+          <h3>临空奥特莱斯 Sea Side 海滨区（3.5 小时）</h3>
+          <p>存箱后直冲：<strong>始祖鸟 (Arc'teryx)</strong> · <strong>Snow Peak</strong> · <strong>KEEN</strong> · <strong>Salomon</strong> · <strong>The North Face</strong>；午餐在 <strong>Snow Peak Cafe</strong> 吃海景露营餐。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Snow+Peak+Rinku+Premium+Outlets">📍 Snow Peak Cafe</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">15:25–18:00</div>
+        <div class="content">
+          <h3>临空城站（走蓝色 JR 口）→ 关西机场 T1 → 登机</h3>
+          <p>JR 关空快速 <strong>1 站（6 分钟）直达 T1</strong>，15:45 到航站楼办值机退税，<strong>18:00 GJ8078 起飞回家</strong>。</p>
+          <div class="nav-links">
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Rinku+Premium+Outlets&destination=Kansai+International+Airport+Terminal+1&travelmode=transit">📍 临空奥莱 → 机场 T1</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section id="todo" class="card">
+    <div class="section-header">
+      <span class="day-pill">行前待办</span>
+      <h2>出发前最后 3 件事（点击可打勾保存）</h2>
+    </div>
+    <ul class="checklist" id="todoList">
+      <li data-id="t1"><input type="checkbox" /><span><strong>🎂 餐厅确认：</strong>跟进 Gmail 里白滨酒店回复确认 12.31 晚 <strong>FISHERMEN AND BUTCHER</strong> 订座；顺手订 12.29 午 <strong>神户吉祥吉</strong>。</span></li>
+      <li data-id="t2"><input type="checkbox" /><span><strong>💳 现金与巴士券：</strong>换少量<strong>日元现金</strong>（落地买实体 ICOCA 卡及充值用）；OTA 买好白滨 <strong>明光巴士 2 日券 ¥1,600（约75元）</strong>。</span></li>
+      <li data-id="t3"><input type="checkbox" /><span><strong>🛂 出发必带：</strong><strong>全员护照原件</strong> + <strong>买 JR 周游券的实体信用卡</strong> + 日本流量 eSIM / 漫游包。</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    祝你们大阪 + 神户 + 白滨 跨年庆生之旅玩得超开心 🎂✈️
+  </footer>
+</main>
+
+<dialog id="lightbox">
+  <div class="lightbox-wrap">
+    <img id="lightboxImg" src="" alt="放大预览" />
+    <button class="lightbox-close" id="lightboxClose">关闭预览</button>
+  </div>
+</dialog>
+
+<script>
+  // Lightbox for maps & collages
+  const dialog = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('[data-zoom]').forEach(box => {
+    box.addEventListener('click', () => {
+      const img = box.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      dialog.showModal();
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  // Persistent local checklist
+  const STORAGE_KEY = 'kansai_trip_todos_v1';
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  document.querySelectorAll('#todoList li').forEach(li => {
+    const id = li.dataset.id;
+    const cb = li.querySelector('input');
+    if (saved[id]) { cb.checked = true; li.classList.add('done'); }
+    const toggle = () => {
+      saved[id] = cb.checked;
+      li.classList.toggle('done', cb.checked);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    };
+    cb.addEventListener('change', toggle);
+    li.addEventListener('click', (e) => {
+      if (e.target !== cb) { cb.checked = !cb.checked; toggle(); }
+    });
+  });
+</script>
+</body>
+</html>
