@@ -302,6 +302,71 @@
       text-decoration: line-through;
     }
 
+    /* Shopping List */
+    .progress-pill {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #cce6e4;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .shopping-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .shopping-group {
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .shopping-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .shopping-group-title .count-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .shopping-group .checklist li {
+      background: var(--surface);
+      padding: 10px 12px;
+    }
+    .shop-item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .shop-item-name {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    .shop-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .shop-hint.warn {
+      color: #8a5a10;
+    }
+
     /* Lightbox Dialog */
     dialog#lightbox {
       padding: 0;
@@ -351,6 +416,9 @@
         grid-template-columns: 1fr;
         gap: 6px;
       }
+      .shopping-grid {
+        grid-template-columns: 1fr;
+      }
       .card { padding: 15px; }
     }
   </style>
@@ -375,6 +443,7 @@
   <a href="#d3">D3 堀江→白滨</a>
   <a href="#d4">D4 白滨🎂</a>
   <a href="#d5">D5 奥莱返程</a>
+  <a href="#shopping">🛍️ 购物清单</a>
   <a href="#todo">✅ 待办</a>
 </nav>
 
@@ -729,6 +798,85 @@
     </div>
   </section>
 
+  <!-- Shopping List -->
+  <section id="shopping" class="card">
+    <div class="section-header">
+      <span class="day-pill birthday">🛍️ 购物清单</span>
+      <h2>必买清单（点击可打勾保存）</h2>
+      <span class="progress-pill" id="shoppingProgress">已买 0 / 7</span>
+    </div>
+    <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">💡 随身带好护照，单店满 ¥5,000 可办退税。每项均附顺路买点建议，后续随时继续增补！</p>
+
+    <div class="shopping-grid">
+      <div class="shopping-group">
+        <div class="shopping-group-title">
+          <span>👦 我的清单</span>
+          <span class="count-badge" data-group-count="me">0 / 3</span>
+        </div>
+        <ul class="checklist" data-shopping-group="me">
+          <li data-id="s_me_1">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">秋冬运动裤</span>
+              <span class="shop-hint">顺路：D1 Grand Front 北面紫标 / Bshop · D2 神户 Patagonia / BEAMS · D5 临空奥莱</span>
+            </div>
+          </li>
+          <li data-id="s_me_2">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">羽绒服</span>
+              <span class="shop-hint">顺路：D2 神户 Patagonia / mont-bell 大店 · D5 临空奥莱（始祖鸟 / Snow Peak / TNF）</span>
+            </div>
+          </li>
+          <li data-id="s_me_3">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">Patagonia 经典 T 恤</span>
+              <span class="shop-hint">顺路：D2 神户旧居留地 <strong>Patagonia 独栋旗舰店</strong>（货最全、直接免税）</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="shopping-group">
+        <div class="shopping-group-title">
+          <span>👩 太太的清单</span>
+          <span class="count-badge" data-group-count="wife">0 / 4</span>
+        </div>
+        <ul class="checklist" data-shopping-group="wife">
+          <li data-id="s_wife_1">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">乐福鞋</span>
+              <span class="shop-hint">顺路：D1/D3 阪急梅田本店 4F 鞋履区 / Grand Front · D2 大丸神户店 / 旧居留地</span>
+            </div>
+          </li>
+          <li data-id="s_wife_2">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">修丽可面霜</span>
+              <span class="shop-hint warn">⚠️ 日本百货/药妆通常无专柜（属院线渠道），建议优先在杭州 T4 出境免税店看货或提前购入</span>
+            </div>
+          </li>
+          <li data-id="s_wife_3">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">LV（Louis Vuitton）</span>
+              <span class="shop-hint">顺路：D1/D3 <strong>阪急梅田本店 2F</strong>（步行5分）· D2 <strong>大丸神户店</strong>（人少体验佳）</span>
+            </div>
+          </li>
+          <li data-id="s_wife_4">
+            <input type="checkbox" />
+            <div class="shop-item-body">
+              <span class="shop-item-name">大牌眼影</span>
+              <span class="shop-hint">顺路：D1/D3 <strong>阪急梅田本店 2F 美妆区</strong>（关西最全，SUQQU/TF/Chanel/Dior 一站退税）或 D5 关西 T1 免税店</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- Checklist -->
   <section id="todo" class="card">
     <div class="section-header">
@@ -769,23 +917,47 @@
   document.getElementById('lightboxClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
-  // Persistent local checklist
-  const STORAGE_KEY = 'kansai_trip_todos_v1';
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  document.querySelectorAll('#todoList li').forEach(li => {
-    const id = li.dataset.id;
-    const cb = li.querySelector('input');
-    if (saved[id]) { cb.checked = true; li.classList.add('done'); }
-    const toggle = () => {
-      saved[id] = cb.checked;
-      li.classList.toggle('done', cb.checked);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    };
-    cb.addEventListener('change', toggle);
-    li.addEventListener('click', (e) => {
-      if (e.target !== cb) { cb.checked = !cb.checked; toggle(); }
+  // Persistent local checklists (todo + shopping)
+  function initChecklist(selector, storageKey, onUpdate) {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    const items = Array.from(document.querySelectorAll(selector));
+    items.forEach(li => {
+      const id = li.dataset.id;
+      const cb = li.querySelector('input');
+      if (saved[id]) { cb.checked = true; li.classList.add('done'); }
+      const toggle = () => {
+        saved[id] = cb.checked;
+        li.classList.toggle('done', cb.checked);
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+        if (onUpdate) onUpdate();
+      };
+      cb.addEventListener('change', toggle);
+      li.addEventListener('click', (e) => {
+        if (e.target !== cb) { cb.checked = !cb.checked; toggle(); }
+      });
     });
-  });
+    if (onUpdate) onUpdate();
+  }
+
+  initChecklist('#todoList li', 'kansai_trip_todos_v1');
+
+  function updateShoppingProgress() {
+    const allItems = document.querySelectorAll('#shopping .checklist li');
+    const checkedAll = document.querySelectorAll('#shopping .checklist li input:checked');
+    const progressEl = document.getElementById('shoppingProgress');
+    if (progressEl) {
+      progressEl.textContent = `已买 ${checkedAll.length} / ${allItems.length}`;
+    }
+    document.querySelectorAll('[data-shopping-group]').forEach(ul => {
+      const group = ul.dataset.shoppingGroup;
+      const total = ul.querySelectorAll('li').length;
+      const done = ul.querySelectorAll('li input:checked').length;
+      const badge = document.querySelector(`[data-group-count="${group}"]`);
+      if (badge) badge.textContent = `${done} / ${total}`;
+    });
+  }
+
+  initChecklist('#shopping .checklist li', 'kansai_trip_shopping_v1', updateShoppingProgress);
 </script>
 </body>
 </html>
